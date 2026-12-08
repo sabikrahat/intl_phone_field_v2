@@ -1,4 +1,4 @@
-## [4.1.0] - Release
+## [4.0.6] - Release
 
 - **Breaking:** migrated from Flutter's deprecated `package:flutter/material.dart` to the official `material_ui` package. `IntlPhoneField` and the country picker dialog now work inside apps built with `material_ui` (Flutter 3.47+).
 - `decoration` and `PickerDialogStyle.searchFieldInputDecoration` now take `material_ui`'s `InputDecoration`. Apps must import `package:material_ui/material_ui.dart` (not `package:flutter/material.dart`) to pass them.

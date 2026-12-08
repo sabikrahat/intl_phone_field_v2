@@ -52,9 +52,9 @@ dependencies:
 
 ### Requirements
 
-From version 4.1.0 the package is built on the official [`material_ui`](https://pub.dev/packages/material_ui) package instead of Flutter's deprecated `package:flutter/material.dart`. It needs Flutter 3.47 or newer, and your app should import `package:material_ui/material_ui.dart` so the `InputDecoration` you pass matches.
+From version 4.0.6 the package is built on the official [`material_ui`](https://pub.dev/packages/material_ui) package instead of Flutter's deprecated `package:flutter/material.dart`. It needs Flutter 3.47 or newer, and your app should import `package:material_ui/material_ui.dart` so the `InputDecoration` you pass matches.
 
-If your app still uses `package:flutter/material.dart`, pin `intl_phone_field_v2: 4.0.5` (without `^`, since `^4.0.5` also allows 4.1.0).
+If your app still uses `package:flutter/material.dart`, pin `intl_phone_field_v2: 4.0.5` (without `^`, since `^4.0.5` also allows 4.0.6).
 
 ## How to Use
 
