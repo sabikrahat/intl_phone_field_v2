@@ -6,13 +6,14 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
     sdk: flutter
   intl_phone_field_v2:
     path: ../
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

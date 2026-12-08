@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
 import 'package:example/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl_phone_field_v2/country_picker_dialog.dart';
+import 'package:intl_phone_field_v2/intl_phone_field.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('IntlPhoneField works inside a material_ui app', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
+    expect(tester.takeException(), isNull);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final phoneField = find.byType(IntlPhoneField);
+    expect(phoneField, findsOneWidget);
+
+    // Typing a number.
+    final input = find.descendant(of: phoneField, matching: find.byType(EditableText));
+    expect(input, findsOneWidget);
+    await tester.enterText(input, '1712345678');
+    await tester.pump();
+    expect(find.text('1712345678'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Opening the country picker.
+    await tester.tap(find.descendant(of: phoneField, matching: find.byType(InkWell)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(CountryPickerDialog), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Searching and picking a country.
+    final search = find.descendant(of: find.byType(CountryPickerDialog), matching: find.byType(EditableText));
+    await tester.enterText(search, 'Bangladesh');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ListTile, 'Bangladesh'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(CountryPickerDialog), findsNothing);
+    expect(find.descendant(of: phoneField, matching: find.text('+880')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
